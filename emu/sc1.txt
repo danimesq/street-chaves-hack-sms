@@ -1,0 +1,13 @@
+run 420
+shot a_boot
+run 300
+shot b_logo
+tap START 8
+run 150
+shot c_after1
+tap START 8
+run 150
+shot d_after2
+tap START 8
+run 150
+shot e_after3

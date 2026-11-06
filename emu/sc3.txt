@@ -1,0 +1,17 @@
+run 720
+tap START 8
+run 150
+tap START 8
+run 160
+shot sel
+tap A 8
+run 150
+shot vs
+run 240
+shot f0
+run 90
+shot f1
+run 90
+shot f2
+run 90
+shot f3

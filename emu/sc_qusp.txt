@@ -1,0 +1,130 @@
+run 720
+tap START 8
+run 150
+tap START 8
+run 160
+tap DOWN 6
+run 20
+tap A 8
+run 150
+run 560
+tap DOWN 3
+tap RIGHT 3
+tap X 4
+run 4
+shot s000
+run 4
+shot s001
+run 4
+shot s002
+run 4
+shot s003
+run 4
+shot s004
+run 4
+shot s005
+run 4
+shot s006
+run 4
+shot s007
+run 4
+shot s008
+run 4
+shot s009
+run 4
+shot s010
+run 4
+shot s011
+run 4
+shot s012
+run 4
+shot s013
+run 4
+shot s014
+run 4
+shot s015
+run 4
+shot s016
+run 4
+shot s017
+run 24
+tap RIGHT 3
+tap DOWN 3
+tap X 4
+run 4
+shot s100
+run 4
+shot s101
+run 4
+shot s102
+run 4
+shot s103
+run 4
+shot s104
+run 4
+shot s105
+run 4
+shot s106
+run 4
+shot s107
+run 4
+shot s108
+run 4
+shot s109
+run 4
+shot s110
+run 4
+shot s111
+run 4
+shot s112
+run 4
+shot s113
+run 4
+shot s114
+run 4
+shot s115
+run 4
+shot s116
+run 4
+shot s117
+run 24
+tap DOWN 3
+tap LEFT 3
+tap B 4
+run 4
+shot s200
+run 4
+shot s201
+run 4
+shot s202
+run 4
+shot s203
+run 4
+shot s204
+run 4
+shot s205
+run 4
+shot s206
+run 4
+shot s207
+run 4
+shot s208
+run 4
+shot s209
+run 4
+shot s210
+run 4
+shot s211
+run 4
+shot s212
+run 4
+shot s213
+run 4
+shot s214
+run 4
+shot s215
+run 4
+shot s216
+run 4
+shot s217
+run 24

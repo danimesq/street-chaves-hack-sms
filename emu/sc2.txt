@@ -1,0 +1,27 @@
+run 720
+tap START 8
+run 150
+tap START 8
+run 160
+shot p0
+tap RIGHT 6
+run 40
+shot p1
+tap RIGHT 6
+run 40
+shot p2
+tap RIGHT 6
+run 40
+shot p3
+tap DOWN 6
+run 40
+shot p4
+tap LEFT 6
+run 40
+shot p5
+tap LEFT 6
+run 40
+shot p6
+tap LEFT 6
+run 40
+shot p7

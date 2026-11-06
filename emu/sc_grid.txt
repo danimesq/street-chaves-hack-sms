@@ -1,0 +1,39 @@
+run 720
+tap START 8
+run 150
+tap START 8
+run 160
+shot g00
+tap RIGHT 6
+run 20
+shot g01
+tap RIGHT 6
+run 20
+shot g02
+tap RIGHT 6
+run 20
+shot g03
+tap DOWN 6
+run 20
+shot g13
+tap LEFT 6
+run 20
+shot g12
+tap LEFT 6
+run 20
+shot g11
+tap LEFT 6
+run 20
+shot g10
+tap DOWN 6
+run 20
+shot g20
+tap RIGHT 6
+run 20
+shot g21
+tap RIGHT 6
+run 20
+shot g22
+tap RIGHT 6
+run 20
+shot g23

@@ -1,0 +1,26 @@
+run 720
+tap START 8
+run 150
+tap START 8
+run 160
+tap DOWN 6
+run 20
+tap RIGHT 6
+run 20
+tap RIGHT 6
+run 20
+tap A 8
+run 150
+run 560
+run 14
+shot t00
+run 14
+shot t01
+run 14
+shot t02
+run 14
+shot t03
+run 14
+shot t04
+run 14
+shot t05

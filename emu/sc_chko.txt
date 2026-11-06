@@ -1,0 +1,312 @@
+run 720
+tap START 8
+run 150
+tap START 8
+run 160
+tap DOWN 6
+run 20
+tap RIGHT 6
+run 20
+tap A 8
+run 150
+run 560
+tap X 4
+run 6
+shot k000
+run 6
+shot m000
+tap Y 4
+run 6
+shot k001
+run 6
+shot m001
+tap B 4
+run 6
+shot k002
+run 6
+shot m002
+tap A 4
+run 6
+shot k003
+run 6
+shot m003
+tap R 4
+run 6
+shot k004
+run 6
+shot m004
+tap X 4
+run 6
+shot k005
+run 6
+shot m005
+tap Y 4
+run 6
+shot k006
+run 6
+shot m006
+tap B 4
+run 6
+shot k007
+run 6
+shot m007
+tap A 4
+run 6
+shot k008
+run 6
+shot m008
+tap R 4
+run 6
+shot k009
+run 6
+shot m009
+tap X 4
+run 6
+shot k010
+run 6
+shot m010
+tap Y 4
+run 6
+shot k011
+run 6
+shot m011
+tap B 4
+run 6
+shot k012
+run 6
+shot m012
+tap A 4
+run 6
+shot k013
+run 6
+shot m013
+tap R 4
+run 6
+shot k014
+run 6
+shot m014
+tap X 4
+run 6
+shot k015
+run 6
+shot m015
+tap Y 4
+run 6
+shot k016
+run 6
+shot m016
+tap B 4
+run 6
+shot k017
+run 6
+shot m017
+tap A 4
+run 6
+shot k018
+run 6
+shot m018
+tap R 4
+run 6
+shot k019
+run 6
+shot m019
+tap X 4
+run 6
+shot k020
+run 6
+shot m020
+tap Y 4
+run 6
+shot k021
+run 6
+shot m021
+tap B 4
+run 6
+shot k022
+run 6
+shot m022
+tap A 4
+run 6
+shot k023
+run 6
+shot m023
+tap R 4
+run 6
+shot k024
+run 6
+shot m024
+tap X 4
+run 6
+shot k025
+run 6
+shot m025
+tap Y 4
+run 6
+shot k026
+run 6
+shot m026
+tap B 4
+run 6
+shot k027
+run 6
+shot m027
+tap A 4
+run 6
+shot k028
+run 6
+shot m028
+tap R 4
+run 6
+shot k029
+run 6
+shot m029
+tap X 4
+run 6
+shot k030
+run 6
+shot m030
+tap Y 4
+run 6
+shot k031
+run 6
+shot m031
+tap B 4
+run 6
+shot k032
+run 6
+shot m032
+tap A 4
+run 6
+shot k033
+run 6
+shot m033
+tap R 4
+run 6
+shot k034
+run 6
+shot m034
+tap X 4
+run 6
+shot k035
+run 6
+shot m035
+tap Y 4
+run 6
+shot k036
+run 6
+shot m036
+tap B 4
+run 6
+shot k037
+run 6
+shot m037
+tap A 4
+run 6
+shot k038
+run 6
+shot m038
+tap R 4
+run 6
+shot k039
+run 6
+shot m039
+tap X 4
+run 6
+shot k040
+run 6
+shot m040
+tap Y 4
+run 6
+shot k041
+run 6
+shot m041
+tap B 4
+run 6
+shot k042
+run 6
+shot m042
+tap A 4
+run 6
+shot k043
+run 6
+shot m043
+tap R 4
+run 6
+shot k044
+run 6
+shot m044
+tap X 4
+run 6
+shot k045
+run 6
+shot m045
+tap Y 4
+run 6
+shot k046
+run 6
+shot m046
+tap B 4
+run 6
+shot k047
+run 6
+shot m047
+tap A 4
+run 6
+shot k048
+run 6
+shot m048
+tap R 4
+run 6
+shot k049
+run 6
+shot m049
+tap X 4
+run 6
+shot k050
+run 6
+shot m050
+tap Y 4
+run 6
+shot k051
+run 6
+shot m051
+tap B 4
+run 6
+shot k052
+run 6
+shot m052
+tap A 4
+run 6
+shot k053
+run 6
+shot m053
+tap R 4
+run 6
+shot k054
+run 6
+shot m054
+tap X 4
+run 6
+shot k055
+run 6
+shot m055
+tap Y 4
+run 6
+shot k056
+run 6
+shot m056
+tap B 4
+run 6
+shot k057
+run 6
+shot m057
+tap A 4
+run 6
+shot k058
+run 6
+shot m058
+tap R 4
+run 6
+shot k059
+run 6
+shot m059

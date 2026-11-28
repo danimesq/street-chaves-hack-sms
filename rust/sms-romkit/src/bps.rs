@@ -463,6 +463,28 @@ mod tests {
     }
 
     #[test]
+    fn reads_the_real_from_original_patch_header_and_checksum() {
+        let patch = include_bytes!("../../../release/StreetChaves2-SMS_from-original.bps");
+        let details = info(patch).expect("shipped BPS patch must be valid");
+
+        assert_eq!(details.source_size, 819_200);
+        assert_eq!(details.target_size, 819_200);
+        assert_eq!(details.source_crc32, 0x0F82_87EC);
+        assert_eq!(details.target_crc32, 0xFC3E_EAD4);
+    }
+
+    #[test]
+    fn reads_the_real_over_xfixium_patch_header_and_checksum() {
+        let patch = include_bytes!("../../../release/StreetChaves2-SMS_over-xfixium.bps");
+        let details = info(patch).expect("shipped BPS patch must be valid");
+
+        assert_eq!(details.source_size, 819_200);
+        assert_eq!(details.target_size, 819_200);
+        assert_eq!(details.source_crc32, 0xF014_89B7);
+        assert_eq!(details.target_crc32, 0xFC3E_EAD4);
+    }
+
+    #[test]
     fn rejects_truncated_and_incomplete_patches() {
         assert_eq!(info(b"BPS1"), Err(BpsError::Truncated));
 

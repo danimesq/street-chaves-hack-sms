@@ -1,0 +1,9 @@
+[package]
+name = "sms-romkit"
+version = "0.1.0"
+edition = "2024"
+description = "Pure Rust ROM and asset primitives for the Street Chaves Master System port"
+
+[lib]
+name = "sms_romkit"
+path = "src/lib.rs"

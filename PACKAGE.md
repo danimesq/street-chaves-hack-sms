@@ -6,6 +6,7 @@
     docs/ROM-REFERENCE.md  the complete technical record of both ROMs
     make.py                one-command reproducible build
     tools/                 the full toolchain: SMS emulator, codecs, builders, art pipeline
+    rust/                  Rust ROM primitives and their tests
     emu/                   C source for the headless SNES tracer (build with `make`)
     assets/fonts/          fonts used for the title logo
     work/poses/            the captured SNES pose library (the art source)
@@ -22,6 +23,9 @@ No ROM images — not the Tec Toy original, not xfixium's hacked base, not the
 SNES hack, not our own build. Those are copyrighted game data and are not ours
 to redistribute. The `.bps` patches in `release/` carry only our changes and
 are useless without a legally obtained original.
+
+The Rust workspace can be tested independently with `cargo test --manifest-path rust/Cargo.toml --workspace`.
+The current `make.py` ROM rebuild still uses the established Python pipeline; Cargo is not yet required for that rebuild.
 
 ## Rebuilding
 

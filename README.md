@@ -125,6 +125,20 @@ Rebuild everything from the original inputs with:
 python3 make.py
 ```
 
+## Rust migration (in progress)
+
+The first Rust workspace now lives in `rust/`. It starts with deterministic
+ROM primitives: BPS1 patch handling, SMS 4bpp tiles, and the game's three-byte
+banked pointers. This is host-side tooling, not game code executing on the SMS.
+The existing Python ROM builder remains the known-good path while the Rust
+implementation is validated.
+
+See [the Rust port plan](docs/RUST-PORT-PLAN.md) and run the initial tests with:
+
+```sh
+cargo test --manifest-path rust/Cargo.toml --workspace
+```
+
 ## Extracting art from the SNES ROM
 
 The SNES hack keeps its select-screen portraits packed, and they never appear as

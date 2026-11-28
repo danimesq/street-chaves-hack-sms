@@ -1,0 +1,3 @@
+[workspace]
+members = ["sms-romkit"]
+resolver = "2"

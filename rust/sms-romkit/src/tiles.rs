@@ -25,13 +25,22 @@ impl fmt::Display for TileError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::InputTooShort { needed, actual } => {
-                write!(f, "tile data needs {needed} bytes, but only {actual} are available")
+                write!(
+                    f,
+                    "tile data needs {needed} bytes, but only {actual} are available"
+                )
             }
             Self::PixelCountNotWholeTiles { actual } => {
-                write!(f, "pixel buffer has {actual} bytes, not a whole number of 8x8 tiles")
+                write!(
+                    f,
+                    "pixel buffer has {actual} bytes, not a whole number of 8x8 tiles"
+                )
             }
             Self::PixelOutOfRange { index, value } => {
-                write!(f, "pixel {index} has palette index {value}; SMS tiles are 4bpp")
+                write!(
+                    f,
+                    "pixel {index} has palette index {value}; SMS tiles are 4bpp"
+                )
             }
             Self::ZeroColumns => write!(f, "tile-sheet columns must be greater than zero"),
             Self::DimensionOverflow => write!(f, "tile-sheet dimensions overflow usize"),
@@ -53,11 +62,7 @@ pub struct TileSheet {
 /// Decode consecutive SMS 4bpp tiles into a tile-major pixel buffer.
 ///
 /// The returned buffer stores each tile as 64 row-major palette indices.
-pub fn decode_tiles(
-    data: &[u8],
-    offset: usize,
-    tile_count: usize,
-) -> Result<Vec<u8>, TileError> {
+pub fn decode_tiles(data: &[u8], offset: usize, tile_count: usize) -> Result<Vec<u8>, TileError> {
     let byte_count = tile_count
         .checked_mul(32)
         .ok_or(TileError::DimensionOverflow)?;
@@ -120,8 +125,7 @@ pub fn encode_tiles(pixels: &[u8]) -> Result<Vec<u8>, TileError> {
 
                 let bit = 7 - x;
                 for plane in 0..4 {
-                    packed[byte_start + y * 4 + plane] |=
-                        ((value >> plane) & 1) << bit;
+                    packed[byte_start + y * 4 + plane] |= ((value >> plane) & 1) << bit;
                 }
             }
         }
@@ -146,9 +150,7 @@ pub fn make_sheet(tiles: &[u8], columns: usize) -> Result<TileSheet, TileError> 
         .checked_add(columns - 1)
         .ok_or(TileError::DimensionOverflow)?
         / columns;
-    let width = columns
-        .checked_mul(8)
-        .ok_or(TileError::DimensionOverflow)?;
+    let width = columns.checked_mul(8).ok_or(TileError::DimensionOverflow)?;
     let height = rows.checked_mul(8).ok_or(TileError::DimensionOverflow)?;
     let pixel_count = width
         .checked_mul(height)

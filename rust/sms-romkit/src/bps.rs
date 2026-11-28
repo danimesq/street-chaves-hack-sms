@@ -44,14 +44,19 @@ impl fmt::Display for BpsError {
             Self::IntegerOverflow => write!(f, "BPS integer is too large"),
             Self::AllocationFailed => write!(f, "could not allocate the target ROM buffer"),
             Self::InvalidSourceSize { expected, actual } => {
-                write!(f, "source ROM size mismatch: patch expects {expected}, got {actual}")
+                write!(
+                    f,
+                    "source ROM size mismatch: patch expects {expected}, got {actual}"
+                )
             }
             Self::SourceChecksumMismatch => write!(f, "source ROM checksum does not match patch"),
             Self::TargetChecksumMismatch => write!(f, "patched ROM failed its target checksum"),
             Self::PatchChecksumMismatch => write!(f, "BPS patch checksum is invalid"),
             Self::CommandExceedsTarget => write!(f, "BPS command writes past the target ROM"),
             Self::SourceReadExceedsInput => write!(f, "BPS SourceRead extends past the source ROM"),
-            Self::SourceCopyOutsideInput => write!(f, "BPS SourceCopy reads outside the source ROM"),
+            Self::SourceCopyOutsideInput => {
+                write!(f, "BPS SourceCopy reads outside the source ROM")
+            },
             Self::TargetCopyOutsideOutput => {
                 write!(f, "BPS TargetCopy reads bytes that have not been written")
             }
@@ -100,18 +105,14 @@ fn read_varint(bytes: &[u8], cursor: &mut usize, end: usize) -> Result<u64, BpsE
         let part = u64::from(byte & 0x7F)
             .checked_mul(shift)
             .ok_or(BpsError::IntegerOverflow)?;
-        value = value
-            .checked_add(part)
-            .ok_or(BpsError::IntegerOverflow)?;
+        value = value.checked_add(part).ok_or(BpsError::IntegerOverflow)?;
 
         if byte & 0x80 != 0 {
             return Ok(value);
         }
 
         shift = shift.checked_mul(128).ok_or(BpsError::IntegerOverflow)?;
-        value = value
-            .checked_add(shift)
-            .ok_or(BpsError::IntegerOverflow)?;
+        value = value.checked_add(shift).ok_or(BpsError::IntegerOverflow)?;
     }
 }
 
@@ -226,7 +227,11 @@ pub fn apply(patch: &[u8], source: &[u8]) -> Result<Vec<u8>, BpsError> {
     while cursor < parsed.command_end {
         let command = read_varint(patch, &mut cursor, parsed.command_end)?;
         let action = command & 3;
-        let run_length = as_usize((command >> 2).checked_add(1).ok_or(BpsError::IntegerOverflow)?)?;
+        let run_length = as_usize(
+            (command >> 2)
+                .checked_add(1)
+                .ok_or(BpsError::IntegerOverflow)?,
+        )?;
         let output_end = output_offset
             .checked_add(run_length)
             .ok_or(BpsError::IntegerOverflow)?;
@@ -240,7 +245,8 @@ pub fn apply(patch: &[u8], source: &[u8]) -> Result<Vec<u8>, BpsError> {
                 if output_end > source.len() {
                     return Err(BpsError::SourceReadExceedsInput);
                 }
-                target[output_offset..output_end].copy_from_slice(&source[output_offset..output_end]);
+                target[output_offset..output_end]
+                    .copy_from_slice(&source[output_offset..output_end]);
             }
             // TargetRead: the literal bytes are stored in the patch itself.
             1 => {
@@ -257,7 +263,11 @@ pub fn apply(patch: &[u8], source: &[u8]) -> Result<Vec<u8>, BpsError> {
             2 => {
                 let delta = read_varint(patch, &mut cursor, parsed.command_end)?;
                 let magnitude = i64::try_from(delta >> 1).map_err(|_| BpsError::IntegerOverflow)?;
-                let signed_delta = if delta & 1 == 0 { magnitude } else { -magnitude };
+                let signed_delta = if delta & 1 == 0 {
+                    magnitude
+                } else {
+                    -magnitude
+                };
                 source_relative = source_relative
                     .checked_add(signed_delta)
                     .ok_or(BpsError::IntegerOverflow)?;
@@ -332,11 +342,12 @@ pub fn create(source: &[u8], target: &[u8], metadata: &[u8]) -> Result<Vec<u8>, 
                 end += 1;
             }
             let run = u64::try_from(end - offset - 1).map_err(|_| BpsError::IntegerOverflow)?;
-            write_varint(run.checked_shl(2).ok_or(BpsError::IntegerOverflow)?, &mut patch);
+            write_varint(
+                run.checked_shl(2).ok_or(BpsError::IntegerOverflow)?,
+                &mut patch,
+            );
         } else {
-            while end < target.len()
-                && !(end < source.len() && source[end] == target[end])
-            {
+            while end < target.len() && !(end < source.len() && source[end] == target[end]) {
                 end += 1;
             }
             let run = u64::try_from(end - offset - 1).map_err(|_| BpsError::IntegerOverflow)?;

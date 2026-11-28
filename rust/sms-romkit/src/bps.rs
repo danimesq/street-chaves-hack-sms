@@ -119,7 +119,7 @@ fn read_varint(bytes: &[u8], cursor: &mut usize, end: usize) -> Result<u64, BpsE
 /// Encode a BPS variable-length integer.
 fn write_varint(mut value: u64, out: &mut Vec<u8>) {
     loop {
-        let mut byte = (value & 0x7F) as u8;
+        let byte = (value & 0x7F) as u8;
         value >>= 7;
 
         if value == 0 {
@@ -272,12 +272,13 @@ pub fn apply(patch: &[u8], source: &[u8]) -> Result<Vec<u8>, BpsError> {
                     .checked_add(signed_delta)
                     .ok_or(BpsError::IntegerOverflow)?;
 
-                for slot in output_offset..output_end {
+                for (offset, byte) in target[output_offset..output_end].iter_mut().enumerate() {
                     if source_relative < 0 || source_relative as u64 >= source.len() as u64 {
                         return Err(BpsError::SourceCopyOutsideInput);
                     }
-                    target[slot] = source[source_relative as usize];
+                    *byte = source[source_relative as usize];
                     source_relative += 1;
+                    let _ = offset; // Keep the iteration explicit: the relative cursor is authoritative.
                 }
             }
             // TargetCopy: byte-at-a-time so overlapping copies work as specified.

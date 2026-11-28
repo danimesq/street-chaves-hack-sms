@@ -99,7 +99,7 @@ pub fn decode_tiles(data: &[u8], offset: usize, tile_count: usize) -> Result<Vec
 
 /// Encode tile-major 8x8 palette indices into SMS 4bpp planar bytes.
 pub fn encode_tiles(pixels: &[u8]) -> Result<Vec<u8>, TileError> {
-    if pixels.len() % 64 != 0 {
+    if !pixels.len().is_multiple_of(64) {
         return Err(TileError::PixelCountNotWholeTiles {
             actual: pixels.len(),
         });
@@ -139,7 +139,7 @@ pub fn make_sheet(tiles: &[u8], columns: usize) -> Result<TileSheet, TileError> 
     if columns == 0 {
         return Err(TileError::ZeroColumns);
     }
-    if tiles.len() % 64 != 0 {
+    if !tiles.len().is_multiple_of(64) {
         return Err(TileError::PixelCountNotWholeTiles {
             actual: tiles.len(),
         });

@@ -443,6 +443,7 @@ mod tests {
         write_varint(((2 - 1) << 2) | 2, &mut commands); // SourceCopy: "ab"
         write_varint(0, &mut commands);
         write_varint(((4 - 1) << 2) | 3, &mut commands); // TargetCopy: "abab"
+        write_varint(0, &mut commands); // Copy from target offset 0.
 
         let patch = finish_manual_patch(source, target, &commands);
         assert_eq!(apply(&patch, source), Ok(target.to_vec()));

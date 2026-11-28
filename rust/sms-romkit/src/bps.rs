@@ -56,7 +56,7 @@ impl fmt::Display for BpsError {
             Self::SourceReadExceedsInput => write!(f, "BPS SourceRead extends past the source ROM"),
             Self::SourceCopyOutsideInput => {
                 write!(f, "BPS SourceCopy reads outside the source ROM")
-            },
+            }
             Self::TargetCopyOutsideOutput => {
                 write!(f, "BPS TargetCopy reads bytes that have not been written")
             }
@@ -284,7 +284,11 @@ pub fn apply(patch: &[u8], source: &[u8]) -> Result<Vec<u8>, BpsError> {
             3 => {
                 let delta = read_varint(patch, &mut cursor, parsed.command_end)?;
                 let magnitude = i64::try_from(delta >> 1).map_err(|_| BpsError::IntegerOverflow)?;
-                let signed_delta = if delta & 1 == 0 { magnitude } else { -magnitude };
+                let signed_delta = if delta & 1 == 0 {
+                    magnitude
+                } else {
+                    -magnitude
+                };
                 target_relative = target_relative
                     .checked_add(signed_delta)
                     .ok_or(BpsError::IntegerOverflow)?;

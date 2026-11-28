@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME = 'street-chaves-2'
 OUT = os.path.join(ROOT, 'release', NAME + '-source.zip')
 
-DIRS = ['docs', 'tools', 'assets', 'pylibs', 'work/poses', 'work/snesport',
+DIRS = ['docs', 'tools', 'assets', 'pylibs', 'rust', 'work/poses', 'work/snesport',
         'emu/resources']
 FILES = ['README.md', 'PACKAGE.md', 'make.py', 'requirements.txt',
          'work/cast_assign.pkl',    # pose + scale per fighter

@@ -272,13 +272,12 @@ pub fn apply(patch: &[u8], source: &[u8]) -> Result<Vec<u8>, BpsError> {
                     .checked_add(signed_delta)
                     .ok_or(BpsError::IntegerOverflow)?;
 
-                for (offset, byte) in target[output_offset..output_end].iter_mut().enumerate() {
+                for byte in target[output_offset..output_end].iter_mut() {
                     if source_relative < 0 || source_relative as u64 >= source.len() as u64 {
                         return Err(BpsError::SourceCopyOutsideInput);
                     }
                     *byte = source[source_relative as usize];
                     source_relative += 1;
-                    let _ = offset; // Keep the iteration explicit: the relative cursor is authoritative.
                 }
             }
             // TargetCopy: byte-at-a-time so overlapping copies work as specified.
